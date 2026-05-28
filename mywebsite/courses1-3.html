@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>1-3 Կուրս</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+min-height:100vh;
+
+padding:30px;
+
+color:white;
+
+overflow-x:hidden;
+
+position:relative;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+/* GLOW */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+radial-gradient(
+circle at center,
+rgba(37,99,235,0.15),
+transparent 70%
+);
+
+z-index:-1;
+
+}
+
+/* TOP BUTTON */
+
+.top-bar{
+
+width:100%;
+
+max-width:1200px;
+
+margin-bottom:30px;
+
+display:flex;
+
+justify-content:flex-start;
+
+}
+
+/* HOME BUTTON */
+
+.home-btn{
+
+text-decoration:none;
+
+background:
+rgba(255,255,255,0.08);
+
+border:
+1px solid rgba(255,255,255,0.12);
+
+padding:14px 24px;
+
+border-radius:18px;
+
+color:white;
+
+font-weight:bold;
+
+font-size:16px;
+
+transition:0.3s;
+
+backdrop-filter:blur(12px);
+
+}
+
+.home-btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 0 25px rgba(56,189,248,0.4);
+
+background:
+rgba(37,99,235,0.35);
+
+}
+
+/* TITLE */
+
+h1{
+
+text-align:center;
+
+font-size:52px;
+
+margin-bottom:55px;
+
+text-shadow:
+0 0 20px rgba(56,189,248,0.5);
+
+}
+
+/* GRID */
+
+.courses{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(240px,240px));
+
+justify-content:center;
+
+gap:28px;
+
+width:100%;
+
+max-width:1200px;
+
+}
+
+/* CARD */
+
+.card{
+
+background:
+rgba(255,255,255,0.08);
+
+border:
+1px solid rgba(255,255,255,0.12);
+
+backdrop-filter:blur(14px);
+
+padding:32px 20px;
+
+border-radius:30px;
+
+text-align:center;
+
+text-decoration:none;
+
+color:white;
+
+transition:0.35s;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,0.15);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* SHINE */
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+top:-100%;
+
+left:-100%;
+
+width:200%;
+
+height:200%;
+
+background:
+linear-gradient(
+45deg,
+transparent,
+rgba(255,255,255,0.08),
+transparent
+);
+
+transform:rotate(25deg);
+
+transition:0.7s;
+
+}
+
+.card:hover::before{
+
+top:100%;
+
+left:100%;
+
+}
+
+/* HOVER */
+
+.card:hover{
+
+transform:
+translateY(-10px)
+scale(1.03);
+
+box-shadow:
+0 0 35px rgba(56,189,248,0.45);
+
+}
+
+/* ICON */
+
+.icon{
+
+font-size:52px;
+
+margin-bottom:16px;
+
+}
+
+/* NAME */
+
+.name{
+
+font-size:24px;
+
+font-weight:bold;
+
+line-height:1.4;
+
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+body{
+
+padding:20px;
+
+}
+
+.top-bar{
+
+justify-content:center;
+
+}
+
+h1{
+
+font-size:34px;
+
+margin-bottom:35px;
+
+}
+
+.courses{
+
+grid-template-columns:1fr;
+
+gap:18px;
+
+}
+
+.card{
+
+padding:24px;
+
+border-radius:24px;
+
+}
+
+.icon{
+
+font-size:42px;
+
+}
+
+.name{
+
+font-size:20px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HOME BUTTON -->
+
+<div class="top-bar">
+
+<a href="index.html" class="home-btn">
+
+🏠 Գլխավոր Էջ
+
+</a>
+
+</div>
+
+<h1>
+
+🎓 1-3 Կուրս
+
+</h1>
+
+<div class="courses">
+
+<!-- Անատոմիա -->
+
+<a href="anatomy.html" class="card">
+
+<div class="icon">
+
+🦴
+
+</div>
+
+<div class="name">
+
+Անատոմիա
+
+</div>
+
+</a>
+
+<!-- Կենսաքիմիա -->
+
+<a href="biochemistry.html" class="card">
+
+<div class="icon">
+
+🧪
+
+</div>
+
+<div class="name">
+
+Կենսաքիմիա
+
+</div>
+
+</a>
+
+<!-- Նորմալ ֆիզիոլոգիա -->
+
+<a href="physiology.html" class="card">
+
+<div class="icon">
+
+❤️
+
+</div>
+
+<div class="name">
+
+Նորմալ Ֆիզիոլոգիա
+
+</div>
+
+</a>
+
+<!-- Մանրեաբանություն -->
+
+<a href="microbiology.html" class="card">
+
+<div class="icon">
+
+🦠
+
+</div>
+
+<div class="name">
+
+Մանրեաբանություն
+
+</div>
+
+</a>
+
+<!-- Ախտաբանական անատոմիա -->
+
+<a href="pathanatomy.html" class="card">
+
+<div class="icon">
+
+🔬
+
+</div>
+
+<div class="name">
+
+Ախտաբանական Անատոմիա
+
+</div>
+
+</a>
+
+<!-- Ախտաբանական ֆիզիոլոգիա -->
+
+<a href="pathphysiology.html" class="card">
+
+<div class="icon">
+
+⚕️
+
+</div>
+
+<div class="name">
+
+Ախտաբանական Ֆիզիոլոգիա
+
+</div>
+
+</a>
+
+<!-- Ֆարմակոլոգիա -->
+
+<a href="pharmacology.html" class="card">
+
+<div class="icon">
+
+💊
+
+</div>
+
+<div class="name">
+
+Ֆարմակոլոգիա
+
+</div>
+
+</a>
+
+<!-- Պրոպեդևտիկա -->
+
+<a href="propedeutics.html" class="card">
+
+<div class="icon">
+
+🩺
+
+</div>
+
+<div class="name">
+
+Պրոպեդևտիկա
+
+</div>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

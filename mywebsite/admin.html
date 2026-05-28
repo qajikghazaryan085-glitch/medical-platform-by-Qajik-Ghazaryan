@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Admin Panel</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+color:white;
+}
+
+.box{
+
+width:100%;
+
+max-width:700px;
+
+background:
+rgba(255,255,255,0.08);
+
+padding:40px;
+
+border-radius:30px;
+
+backdrop-filter:blur(14px);
+}
+
+h1{
+
+text-align:center;
+
+margin-bottom:30px;
+}
+
+textarea{
+
+width:100%;
+
+height:120px;
+
+padding:15px;
+
+margin:12px 0;
+
+border:none;
+
+border-radius:15px;
+
+font-size:16px;
+
+resize:none;
+}
+
+input{
+
+width:100%;
+
+padding:15px;
+
+margin:12px 0;
+
+border:none;
+
+border-radius:15px;
+
+font-size:16px;
+}
+
+button{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:18px;
+
+background:#2563eb;
+
+color:white;
+
+font-size:20px;
+
+cursor:pointer;
+
+margin-top:20px;
+}
+
+button:hover{
+
+background:#1d4ed8;
+}
+
+#output{
+
+margin-top:30px;
+
+background:black;
+
+padding:20px;
+
+border-radius:20px;
+
+white-space:pre-wrap;
+
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🛠 Admin Panel</h1>
+
+<input
+type="text"
+id="question"
+placeholder="Հարց">
+
+<input
+type="text"
+id="a1"
+placeholder="Պատասխան 1">
+
+<input
+type="text"
+id="a2"
+placeholder="Պատասխան 2">
+
+<input
+type="text"
+id="a3"
+placeholder="Պատասխան 3">
+
+<input
+type="text"
+id="a4"
+placeholder="Պատասխան 4">
+
+<input
+type="number"
+id="correct"
+placeholder="Ճիշտ պատասխանի համարը (0-3)">
+
+<button onclick="generateQuestion()">
+
+Ավելացնել Հարց ➕
+
+</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function generateQuestion(){
+
+const question =
+document.getElementById("question").value;
+
+const a1 =
+document.getElementById("a1").value;
+
+const a2 =
+document.getElementById("a2").value;
+
+const a3 =
+document.getElementById("a3").value;
+
+const a4 =
+document.getElementById("a4").value;
+
+const correct =
+document.getElementById("correct").value;
+
+const result =
+
+`,
+{
+  "question":"${question}",
+
+  "answers":[
+    "${a1}",
+    "${a2}",
+    "${a3}",
+    "${a4}"
+  ],
+
+  "correct":${correct}
+}
+`;
+
+document.getElementById("output")
+.innerText = result;
+
+}
+
+</script>
+
+</body>
+
+</html>

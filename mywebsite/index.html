@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medical Platform</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+min-height:100vh;
+
+padding:20px;
+
+color:white;
+
+overflow-x:hidden;
+
+position:relative;
+
+}
+
+/* BACKGROUND GLOW */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+radial-gradient(
+circle at center,
+rgba(37,99,235,0.15),
+transparent 70%
+);
+
+z-index:-3;
+
+}
+
+/* ECG LINE */
+
+.ecg-line{
+
+position:absolute;
+
+top:50%;
+
+left:0;
+
+width:100%;
+
+height:120px;
+
+overflow:hidden;
+
+pointer-events:none;
+
+opacity:0.7;
+
+z-index:-2;
+
+}
+
+.ecg-line::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:200%;
+
+height:100%;
+
+background-repeat:repeat-x;
+
+background-size:800px 120px;
+
+animation:moveECG 6s linear infinite;
+
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='120' viewBox='0 0 800 120'%3E%3Cpath d='M0 60 L80 60 L110 60 L125 20 L145 100 L170 60 L220 60 L260 60 L280 40 L300 80 L320 60 L800 60' stroke='%2338bdf8' stroke-width='4' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+
+filter:
+drop-shadow(0 0 8px #38bdf8)
+drop-shadow(0 0 18px #38bdf8);
+
+}
+
+@keyframes moveECG{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-800px);
+}
+
+}
+
+/* BLURS */
+
+.blur{
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+z-index:-1;
+
+}
+
+.blur1{
+
+width:320px;
+
+height:320px;
+
+background:#2563eb;
+
+top:-120px;
+
+left:-120px;
+
+opacity:0.4;
+
+}
+
+.blur2{
+
+width:260px;
+
+height:260px;
+
+background:#38bdf8;
+
+bottom:-100px;
+
+right:-100px;
+
+opacity:0.35;
+
+}
+
+/* HEADER */
+
+header{
+
+width:100%;
+
+padding:20px 40px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+position:relative;
+
+z-index:5;
+
+}
+
+/* LOGO */
+
+.logo{
+
+font-size:30px;
+
+font-weight:bold;
+
+letter-spacing:1px;
+
+text-shadow:
+0 0 20px rgba(56,189,248,0.4);
+
+}
+
+/* NAV */
+
+.nav{
+
+display:flex;
+
+gap:14px;
+
+flex-wrap:wrap;
+
+}
+
+/* NAV BUTTONS */
+
+.nav a{
+
+text-decoration:none;
+
+padding:12px 22px;
+
+border-radius:14px;
+
+font-size:15px;
+
+font-weight:bold;
+
+transition:0.3s;
+
+}
+
+/* LOGIN */
+
+#loginBtn{
+
+background:white;
+
+color:#2563eb;
+
+border:2px solid #2563eb;
+
+}
+
+#loginBtn:hover{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+/* REGISTER */
+
+#registerBtn{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+#registerBtn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 10px 25px rgba(37,99,235,0.4);
+
+}
+
+/* LOGOUT */
+
+#logoutBtn{
+
+background:#ef4444;
+
+color:white;
+
+display:none;
+
+}
+
+#logoutBtn:hover{
+
+background:#dc2626;
+
+}
+
+/* HERO */
+
+.hero{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:60px 20px;
+
+max-width:1200px;
+
+margin:auto;
+
+position:relative;
+
+z-index:2;
+
+}
+
+/* TITLE */
+
+.hero h1{
+
+font-size:60px;
+
+margin-bottom:20px;
+
+line-height:1.2;
+
+text-shadow:
+0 0 25px rgba(56,189,248,0.55);
+
+}
+
+/* DESCRIPTION */
+
+.hero p{
+
+font-size:20px;
+
+color:#cbd5e1;
+
+max-width:800px;
+
+line-height:1.8;
+
+margin-bottom:55px;
+
+}
+
+/* COURSES GRID */
+
+.courses{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,240px));
+
+gap:28px;
+
+justify-content:center;
+
+width:100%;
+
+max-width:1100px;
+
+}
+
+/* COURSE CARD */
+
+.course-card{
+
+background:
+rgba(255,255,255,0.08);
+
+backdrop-filter:blur(16px);
+
+border:
+1px solid rgba(255,255,255,0.12);
+
+padding:30px 22px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+color:white;
+
+text-align:center;
+
+transition:0.35s;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,0.15);
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+/* SHINE EFFECT */
+
+.course-card::before{
+
+content:"";
+
+position:absolute;
+
+top:-100%;
+
+left:-100%;
+
+width:200%;
+
+height:200%;
+
+background:
+linear-gradient(
+45deg,
+transparent,
+rgba(255,255,255,0.08),
+transparent
+);
+
+transform:rotate(25deg);
+
+transition:0.7s;
+
+}
+
+.course-card:hover::before{
+
+top:100%;
+
+left:100%;
+
+}
+
+/* CARD HOVER */
+
+.course-card:hover{
+
+transform:
+translateY(-10px)
+scale(1.03);
+
+box-shadow:
+0 0 35px rgba(56,189,248,0.45);
+
+}
+
+/* ICON */
+
+.course-icon{
+
+font-size:52px;
+
+margin-bottom:16px;
+
+}
+
+/* NAME */
+
+.course-name{
+
+font-size:24px;
+
+font-weight:bold;
+
+line-height:1.4;
+
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+header{
+
+padding:18px 16px;
+
+flex-direction:column;
+
+gap:16px;
+
+}
+
+.logo{
+
+font-size:24px;
+
+text-align:center;
+
+}
+
+.nav{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.nav a{
+
+flex:1;
+
+min-width:120px;
+
+text-align:center;
+
+font-size:14px;
+
+padding:12px;
+
+}
+
+.hero{
+
+padding:40px 15px;
+
+}
+
+.hero h1{
+
+font-size:36px;
+
+line-height:1.3;
+
+}
+
+.hero p{
+
+font-size:15px;
+
+line-height:1.6;
+
+margin-bottom:35px;
+
+}
+
+.courses{
+
+grid-template-columns:1fr;
+
+gap:18px;
+
+}
+
+.course-card{
+
+padding:24px;
+
+border-radius:24px;
+
+}
+
+.course-icon{
+
+font-size:42px;
+
+}
+
+.course-name{
+
+font-size:20px;
+
+}
+
+.ecg-line{
+
+opacity:0.35;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ECG -->
+
+<div class="ecg-line"></div>
+
+<!-- BLURS -->
+
+<div class="blur blur1"></div>
+
+<div class="blur blur2"></div>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+
+🩺 Medical Platform
+
+</div>
+
+<div class="nav">
+
+<a href="login.html" id="loginBtn">
+
+Մուտք
+
+</a>
+
+<a href="register.html" id="registerBtn">
+
+Գրանցվել
+
+</a>
+
+<a href="login.html"
+id="logoutBtn"
+onclick="logout()">
+
+Դուրս գալ
+
+</a>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+
+Բժշկական Ուսումնական Հարթակ
+
+</h1>
+
+<p>
+
+</p>
+
+<div class="courses">
+
+<!-- Literature -->
+
+<a href="literature.html" class="course-card">
+
+<div class="course-icon">
+
+📚
+
+</div>
+
+<div class="course-name">
+
+Գրականություն
+
+</div>
+
+</a>
+
+<!-- 1-3 Courses -->
+
+<a href="courses1-3.html" class="course-card">
+
+<div class="course-icon">
+
+🎓
+
+</div>
+
+<div class="course-name">
+
+1-3 Կուրս
+
+</div>
+
+</a>
+
+<!-- 4th Course -->
+
+<a href="course4.html" class="course-card">
+
+<div class="course-icon">
+
+🏥
+
+</div>
+
+<div class="course-name">
+
+4-րդ Կուրս
+
+</div>
+
+</a>
+
+<!-- 5-6 Courses -->
+
+<a href="course56.html" class="course-card">
+
+<div class="course-icon">
+
+🧬
+
+</div>
+
+<div class="course-name">
+
+5-6 Կուրս
+
+</div>
+
+</a>
+
+</div>
+
+</section>
+
+<script type="module" src="firebase.js"></script>
+
+</body>
+
+</html>

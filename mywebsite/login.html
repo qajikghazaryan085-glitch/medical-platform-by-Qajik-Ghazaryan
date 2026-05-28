@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Մուտք</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin:0;
+}
+
+.box{
+
+background:rgb(53, 2, 119);
+
+padding:40px;
+
+border-radius:25px;
+
+width:350px;
+
+text-align:center;
+}
+
+h1{
+
+color:#ffffff;
+}
+
+input{
+
+width:100%;
+
+padding:15px;
+
+margin:15px 0;
+
+border:none;
+
+background:#ffffff;
+
+border-radius:12px;
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:#2563eb;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+}
+
+a{
+
+display:block;
+
+margin-top:20px;
+
+text-decoration:none;
+
+color:#2563eb;
+}
+
+/* ========================= */
+/* MOBILE OPTIMIZATION */
+/* ========================= */
+
+@media(max-width:700px){
+
+body{
+
+padding:15px !important;
+
+overflow-x:hidden;
+}
+
+/* TITLES */
+
+h1{
+
+font-size:30px !important;
+
+line-height:1.3;
+}
+
+h2{
+
+font-size:24px !important;
+}
+
+h3{
+
+font-size:18px !important;
+
+line-height:1.5;
+}
+
+/* TEXT */
+
+p,
+span,
+label,
+.subtitle,
+.subject-text{
+
+font-size:15px !important;
+
+line-height:1.5;
+}
+
+/* BOXES */
+
+.box,
+.profile-box,
+.question,
+.subject-card,
+.book-link,
+.stat-box{
+
+padding:18px !important;
+
+border-radius:18px !important;
+}
+
+/* BUTTONS */
+
+button,
+.menu-btn,
+.back-btn{
+
+width:100% !important;
+
+font-size:18px !important;
+
+padding:16px !important;
+}
+
+/* SUBJECTS GRID */
+
+.subjects{
+
+grid-template-columns:1fr !important;
+
+gap:18px;
+}
+
+/* BOOK IMAGES */
+
+.book-image{
+
+width:50px !important;
+
+height:70px !important;
+}
+
+/* PROFILE BUTTON */
+
+.profile-btn{
+
+width:50px;
+
+height:50px;
+
+font-size:22px;
+}
+
+/* TOP BAR */
+
+.top-bar{
+
+gap:15px;
+
+flex-wrap:wrap;
+}
+
+/* RESULT */
+
+#result{
+
+font-size:26px !important;
+}
+
+/* QUESTION OPTIONS */
+
+label{
+
+padding:14px !important;
+}
+
+/* MAIN TITLES */
+
+.title{
+
+font-size:30px !important;
+}
+
+/* FIX LONG TEXT */
+
+.book-link span,
+.subject-name{
+
+word-break:break-word;
+}
+
+/* TABLET */
+
+@media(max-width:500px){
+
+h1{
+
+font-size:26px !important;
+}
+
+button,
+.menu-btn,
+.back-btn{
+
+font-size:16px !important;
+}
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>
+
+Մուտք
+
+</h1>
+
+<input
+type="email"
+id="email"
+placeholder="Email">
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+
+<button onclick="login()">
+
+Մուտք
+
+</button>
+
+<a href="register.html">
+
+Գրանցվել
+
+</a>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+
+</body>
+
+</html>
